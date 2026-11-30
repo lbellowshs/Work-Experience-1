@@ -17,8 +17,8 @@
   font-family: 'Inter';
   font-weight: 400;
   font-display: swap;
-  src: url('/public/assets/fonts/inter-regular-webfont.woff2') format('woff2'),
-       url('/public/assets/fonts/inter-regular-webfont.woff') format('woff');
+  src: url('/assets/fonts/inter-regular-webfont.woff2') format('woff2'),
+       url('/assets/fonts/inter-regular-webfont.woff') format('woff');
        
 }
 
@@ -26,8 +26,8 @@
   font-family: 'Inter';
   font-weight: 700;
   font-display: swap;
-  src: url('/public/assets/fonts/inter-bold-webfont.woff2') format('woff2'),
-       url('/public/assets/fonts/inter-bold-webfont.woff') format('woff');
+  src: url('/assets/fonts/inter-bold-webfont.woff2') format('woff2'),
+       url('/assets/fonts/inter-bold-webfont.woff') format('woff');
        
 }
 
@@ -42,7 +42,7 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
