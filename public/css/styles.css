@@ -13,6 +13,27 @@
   --radius: 14px;
 }
 
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/inter-regular-webfont.woff2') format('woff2'),
+       url('/assets/fonts/inter-regular-webfont.woff') format('woff');
+       
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-bold-webfont.woff2') format('woff2'),
+       url('/assets/fonts/inter-bold-webfont.woff') format('woff');
+       
+}
+
+
+
+
 *,
 *::before,
 *::after {
@@ -409,7 +430,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -820,9 +841,7 @@ img {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  
 }
 
 @media (max-width: 530px) {
@@ -838,9 +857,7 @@ img {
   .hero {
     padding: 12px;
   }
-  .playbook-grid {
-    grid-template-columns: repeat(1, 1fr);
-  }
+  
 }
 
 @media (max-width: 480px) {
