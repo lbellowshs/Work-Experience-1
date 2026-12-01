@@ -841,9 +841,7 @@ img {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  
 }
 
 @media (max-width: 530px) {
@@ -859,9 +857,7 @@ img {
   .hero {
     padding: 12px;
   }
-  .playbook-grid {
-    grid-template-columns: repeat(1, 1fr);
-  }
+  
 }
 
 @media (max-width: 480px) {
