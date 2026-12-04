@@ -1,5 +1,14 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+const referralInput = document.getElementById('referral');
+let refreshTimer = 0;
+
+for (let i = 0; i < 100; i++) setTimeout(updateRefreshTimer, i * 1000);
+
+function updateRefreshTimer() {
+  refreshTimer = refreshTimer + 1;
+}
+
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -19,9 +28,19 @@ form.addEventListener('submit', async (event) => {
     });
     const result = await response.json();
 
+    
     if (!result.ok) {
       throw new Error(result.error || 'Something went wrong.');
     }
+    else if (referralInput.value !== '')
+    { //false success
+    form.reset();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add('form-status--spam');} else if (refreshTimer < 3)
+    { //false success
+    form.reset();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add('form-status--spam');}
 
     form.reset();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
