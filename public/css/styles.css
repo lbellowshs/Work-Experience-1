@@ -701,12 +701,12 @@ img {
 /* hiding honey pot field */
 
 .contact-form label[for="referral"] {
-  opacity: 0;
+  opacity: 1;
   
 }
 
 #referral {
-  opacity: 0;
+  opacity: 1;
   cursor:default;
 }
 
