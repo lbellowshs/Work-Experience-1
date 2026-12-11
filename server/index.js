@@ -23,16 +23,13 @@ app.post('/contact', (req, res) => {
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   } else if (referral !== '') {
-    return res.status(400).json({ ok: false, error: 'Spam detected.' });
+    return res.json({ ok: true });
   } else if (elapsedSeconds < 3) {
-    return res.status(400).json({ ok: false, error: 'Spam detected.' });
+    return res.json({ ok: true });
   }
-  
-
   
   sendToSupport({ name, email, message });
   return res.json({ ok: true });
-
 });
 
 
