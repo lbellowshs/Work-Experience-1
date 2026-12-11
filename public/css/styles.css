@@ -697,6 +697,17 @@ img {
   margin: 0;
 }
 
+/* hiding honey pot field */
+
+
+#referral { 
+  position: absolute; 
+  left: -10000px; 
+  width: 1px; 
+  height: 1px; 
+  overflow: hidden; 
+}
+
 /* Footer */
 
 .site-footer {
