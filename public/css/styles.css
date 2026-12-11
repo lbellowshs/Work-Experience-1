@@ -667,10 +667,6 @@ img {
   color: var(--teal);
 }
 
-.form-status--spam {
-  color: var(--teal);
-}
-
 .form-status--error {
   color: #b3261e;
 }
@@ -700,13 +696,13 @@ img {
 
 /* hiding honey pot field */
 
-.contact-form label[for="referral"] {
-  opacity: 0;
-}
 
-#referral {
-  opacity: 0;
-  cursor:default;
+#referral { 
+  position: absolute; 
+  left: -10000px; 
+  width: 1px; 
+  height: 1px; 
+  overflow: hidden; 
 }
 
 /* Footer */
