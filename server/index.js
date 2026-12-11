@@ -8,7 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
@@ -16,13 +16,16 @@ app.post('/contact', (req, res) => {
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
   const referral = (req.body.referral || '').trim();
+  const elapsedSeconds =  Number(req.body.elapsedSeconds)
+  
+
 
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   } else if (referral !== '') {
-    return res.status(400).json({ ok: false, error: 'Spam detected. honey pot filled.' });
-  } else if (localStorage.getItem("refreshTimer") < 15) {
-    return res.status(400).json({ ok: false, error: 'Spam detected. submitted too quickly.' });
+    return res.status(400).json({ ok: false, error: 'Spam detected.' });
+  } else if (elapsedSeconds < 3) {
+    return res.status(400).json({ ok: false, error: 'Spam detected.' });
   }
   
 
