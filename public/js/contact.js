@@ -13,7 +13,9 @@ form.addEventListener("submit", async (event) => {
 	const elapsedSeconds = (Date.now() - formLoadedAt) / 1000;
 	const formData = new FormData(form);
   formData.set('elapsedSeconds', String(elapsedSeconds));
-  const data = Object.fromEntries(formData);
+	const data = Object.fromEntries(formData);
+	
+	const result = await response.json();
 
 	try {
 		const response = await fetch("/contact", {
