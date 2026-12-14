@@ -14,7 +14,6 @@ form.addEventListener("submit", async (event) => {
 	const formData = new FormData(form);
   formData.set('elapsedSeconds', String(elapsedSeconds));
   const data = Object.fromEntries(formData);
-  
 
 	try {
 		const response = await fetch("/contact", {
@@ -23,15 +22,13 @@ form.addEventListener("submit", async (event) => {
 			body: JSON.stringify(data),
 		});
     
-		
-
-		
-		
 		if (response.ok === true) {
 			form.reset();
 			statusEl.textContent = "Thanks, we'll be in touch within one business day.";
 			statusEl.classList.add("form-status--success");
-		}
+		} else if (!result.ok) {
+      throw new Error(result.error || 'Something went wrong.');
+    }
 	} catch (error) {
 		statusEl.textContent =
 			error.message || "Something went wrong. Please email hello@calicomedia.co instead.";
