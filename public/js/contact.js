@@ -15,7 +15,7 @@ form.addEventListener("submit", async (event) => {
   formData.set('elapsedSeconds', String(elapsedSeconds));
 	const data = Object.fromEntries(formData);
 	
-	const result = await response.json();
+	
 
 	try {
 		const response = await fetch("/contact", {
@@ -23,6 +23,8 @@ form.addEventListener("submit", async (event) => {
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(data),
 		});
+
+		const result = await response.json();
     
 		if (response.ok === true) {
 			form.reset();
